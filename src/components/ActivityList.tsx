@@ -1,21 +1,13 @@
-import { useMemo, type Dispatch } from "react"
-import type { Activity } from "../types"
-import { categories } from "../data/db"
-import {PencilSquareIcon, XCircleIcon} from '@heroicons/react/24/outline'
-import type { ActivityActions } from "../reducers/activity-reducer"
+import { PencilSquareIcon, XCircleIcon } from '@heroicons/react/24/outline'
+import { useActivity } from "../hook/useActivity"
 
-type ActivityListProps = {
-    activities : Activity[]
-    dispatch: Dispatch<ActivityActions>
-}
 
-export default function ActivityList({activities, dispatch}: ActivityListProps) {
 
-    const categoryName = useMemo(() => 
-        (category: Activity['category']) =>  categories.map( cat => cat.id === category ? cat.name : '')
-    , [activities])
+export default function ActivityList() {
 
-    const isEmptyActivities = useMemo ( () => activities.length === 0 , [activities])
+    const {state, dispatch, categoryName, isEmptyActivities} = useActivity()
+    
+
     return (
         <>
             <h2 className="text-center text-4xl font-bold text-slate-600 ">
@@ -23,7 +15,7 @@ export default function ActivityList({activities, dispatch}: ActivityListProps) 
             </h2>
             {isEmptyActivities ? 
                 <p className="text-center my-5 text-xl font-bold text-red-500">No Hay Actividades</p> :
-                activities.map (activity => (
+                state.activities.map (activity => (
                     <div key={activity.id} className="px-5 py-10 bg-white rounded-lg flex justify-between gap-5">
                         <div className="space-y-4 relative " >
                             <p 
